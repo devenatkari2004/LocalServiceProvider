@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Local Service Provider</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg bg-white">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="index.html">
+          LocalServices
+        </a>
+        <div class="d-flex ms-auto">
+          <button class="btn btn-outline-secondary btn-sm" id="logoutBtn">
+            Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-4">
+      <h2 class="h4 mb-3" id="dashboardTitle">Dashboard</h2>
+
+      <!-- Customer bookings -->
+      <div id="customerDashboard" class="d-none">
+        <div class="card dashboard-card mb-3">
+          <div class="card-body">
+            <h5 class="card-title mb-3">My Bookings</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Service</th>
+                    <th>Provider</th>
+                    <th>Date & Time</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="customerBookingsBody"></tbody>
+              </table>
+            </div>
+            <p
+              id="customerBookingsEmpty"
+              class="text-muted text-center mb-0 d-none"
+            >
+              You have no bookings yet.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Provider dashboard -->
+      <div id="providerDashboard" class="d-none">
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="card dashboard-card mb-3">
+              <div class="card-body">
+                <h5 class="card-title mb-3">My Services</h5>
+                <form id="addServiceForm" class="row g-2 mb-3">
+                  <div class="col-md-4">
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="svcName"
+                      placeholder="Service name"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-3">
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="svcCategory"
+                      placeholder="Category"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-3">
+                    <input
+                      type="number"
+                      min="0"
+                      step="50"
+                      class="form-control"
+                      id="svcPrice"
+                      placeholder="Price"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary btn-sm" type="submit">
+                      Add
+                    </button>
+                  </div>
+                </form>
+                <div class="table-responsive">
+                  <table class="table table-sm">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                      </tr>
+                    </thead>
+                    <tbody id="providerServicesBody"></tbody>
+                  </table>
+                </div>
+                <p
+                  id="providerServicesEmpty"
+                  class="text-muted text-center mb-0 d-none"
+                >
+                  You have not listed any services yet.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card dashboard-card mb-3">
+              <div class="card-body">
+                <h5 class="card-title mb-3">Booking Requests</h5>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle">
+                    <thead>
+                      <tr>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="providerBookingsBody"></tbody>
+                  </table>
+                </div>
+                <p
+                  id="providerBookingsEmpty"
+                  class="text-muted text-center mb-0 d-none"
+                >
+                  No booking requests yet.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin redirect note -->
+      <div id="adminRedirect" class="alert alert-info d-none">
+        You are an admin. Please use the admin panel instead.
+        <a href="admin.html" class="alert-link">Go to admin panel</a>.
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+  </html>
+

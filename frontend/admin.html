@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Local Service Provider</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar p-3">
+          <div class="d-flex align-items-center mb-4">
+            <span class="fs-5 fw-bold">Admin Panel</span>
+          </div>
+          <div class="mb-4">
+            <div class="small text-muted mb-2">Admin Login</div>
+            <form id="adminLoginForm">
+              <div class="mb-2">
+                <input
+                  type="email"
+                  class="form-control form-control-sm"
+                  id="adminEmail"
+                  placeholder="Admin email"
+                  required
+                />
+              </div>
+              <div class="mb-2">
+                <input
+                  type="password"
+                  class="form-control form-control-sm"
+                  id="adminPassword"
+                  placeholder="Password"
+                  required
+                />
+              </div>
+              <button class="btn btn-primary btn-sm w-100" type="submit">
+                Login
+              </button>
+            </form>
+            <div
+              id="adminLoginError"
+              class="alert alert-danger mt-2 py-1 px-2 d-none"
+            ></div>
+          </div>
+
+          <hr class="border-secondary" />
+
+          <ul class="nav nav-pills flex-column mb-auto" id="adminNav">
+            <li class="nav-item">
+              <button
+                class="nav-link active w-100 text-start"
+                data-target="adminSummary"
+              >
+                Dashboard
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link w-100 text-start"
+                data-target="adminUsers"
+              >
+                Users
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link w-100 text-start"
+                data-target="adminProviders"
+              >
+                Providers
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link w-100 text-start"
+                data-target="adminServices"
+              >
+                Services
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link w-100 text-start"
+                data-target="adminBookings"
+              >
+                Bookings
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-3 bg-light">
+          <h1 class="h4 mb-3">Admin Dashboard</h1>
+          <p class="text-muted">
+            Manage users, providers, services and bookings on the platform.
+          </p>
+
+          <!-- Summary cards -->
+          <section id="adminSummary" class="admin-section">
+            <div class="row g-3 mb-3">
+              <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="small text-muted">Total Users</div>
+                    <div class="fs-4 fw-bold" id="summaryUsers">0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="small text-muted">Total Providers</div>
+                    <div class="fs-4 fw-bold" id="summaryProviders">0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="small text-muted">Total Services</div>
+                    <div class="fs-4 fw-bold" id="summaryServices">0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="small text-muted">Total Bookings</div>
+                    <div class="fs-4 fw-bold" id="summaryBookings">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Users management -->
+          <section id="adminUsers" class="admin-section d-none">
+            <h2 class="h5 mb-3">Manage Users</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Created</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Providers management -->
+          <section id="adminProviders" class="admin-section d-none">
+            <h2 class="h5 mb-3">Manage Providers</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Service Type</th>
+                    <th>Company</th>
+                    <th>Base Price</th>
+                    <th>Approved</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="adminProvidersBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Services management -->
+          <section id="adminServices" class="admin-section d-none">
+            <h2 class="h5 mb-3">Manage Services</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Provider</th>
+                    <th>Price</th>
+                    <th>Active</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="adminServicesBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Bookings management -->
+          <section id="adminBookings" class="admin-section d-none">
+            <h2 class="h5 mb-3">Manage Bookings</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Provider</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBookingsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+  </html>
+

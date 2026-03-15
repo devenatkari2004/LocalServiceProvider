@@ -1,0 +1,117 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8fafc;
+}
+
+.navbar {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  padding: 80px 0;
+}
+
+.hero-section h1 {
+  font-weight: 700;
+}
+
+.hero-search-card {
+  background-color: #0f172a;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.75);
+}
+
+.service-card {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+}
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-size: 1.25rem;
+}
+
+.how-it-works-step {
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+}
+
+.footer {
+  background-color: #0f172a;
+  color: #9ca3af;
+  padding: 30px 0;
+  margin-top: 60px;
+}
+
+.footer a {
+  color: #e5e7eb;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.auth-card,
+.dashboard-card {
+  border-radius: 1rem;
+  border: none;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+
+.sidebar {
+  min-height: 100vh;
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+.sidebar .nav-link {
+  color: #9ca3af;
+  border-radius: 0.5rem;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+  background-color: #111827;
+  color: #e5e7eb;
+}
+
+.badge-status-pending {
+  background-color: #f97316;
+}
+
+.badge-status-completed {
+  background-color: #22c55e;
+}
+
+.badge-status-cancelled {
+  background-color: #ef4444;
+}
+
+.table thead {
+  background-color: #f1f5f9;
+}
+
+.rating-star {
+  color: #facc15;
+}
+
